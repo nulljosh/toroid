@@ -7,23 +7,23 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		344F56C48652A4C3A4393722 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E323181288C21C0CD8CD5FF /* ContentView.swift */; };
-		44435C190C4CA7D9E758FBFC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8A420E342287F7A5ADFCB101 /* Assets.xcassets */; };
-		AA5D7210A0F33C1A280F9918 /* ToroidWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17DC9A2F158A1256F2C41F1 /* ToroidWatchApp.swift */; };
+		9C88D8825EF5A86CB7118B23 /* ToroidWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACB3EF9E049F39F66F3B20BC /* ToroidWatchApp.swift */; };
+		AAA56E764A99F0B58F62353F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0B916D8F46B322AB0C9ECD2 /* Assets.xcassets */; };
 		C4BF10953681C74AD6C8B6CA /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B567FB9400A98034CD7ADB /* ControlsView.swift */; };
 		DAD895FE3288554211833698 /* GridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44E19E1CDFE5B26B31C7568 /* GridView.swift */; };
+		DC126409C73228077E19A64E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1874D8A5355AC1F355AFBDC1 /* ContentView.swift */; };
 		E39F2E4E8E6DB63007B95EEC /* Life.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05D7E700B78B514E64121290 /* Life.swift */; };
 		EB57D0F2CAEFC266D2C2BD0C /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD02862100F76BAFB01A869 /* Board.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		05D7E700B78B514E64121290 /* Life.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Life.swift; sourceTree = "<group>"; };
+		1874D8A5355AC1F355AFBDC1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		2FD02862100F76BAFB01A869 /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
-		5E323181288C21C0CD8CD5FF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		8A420E342287F7A5ADFCB101 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A17DC9A2F158A1256F2C41F1 /* ToroidWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToroidWatchApp.swift; sourceTree = "<group>"; };
+		ACB3EF9E049F39F66F3B20BC /* ToroidWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToroidWatchApp.swift; sourceTree = "<group>"; };
 		F00F6BCEF161AF52E73E5E43 /* ToroidWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ToroidWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F0B567FB9400A98034CD7ADB /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
+		F0B916D8F46B322AB0C9ECD2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F44E19E1CDFE5B26B31C7568 /* GridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -31,24 +31,13 @@
 		0288FA1D0F5BAC09266048D3 = {
 			isa = PBXGroup;
 			children = (
+				F0B916D8F46B322AB0C9ECD2 /* Assets.xcassets */,
+				1874D8A5355AC1F355AFBDC1 /* ContentView.swift */,
+				ACB3EF9E049F39F66F3B20BC /* ToroidWatchApp.swift */,
 				4B1BA4FC8C590C11D4F53515 /* Models */,
 				60314C5CCD16DC19B98A6EE3 /* Views */,
-				2CA6B3471A6B76889D4727C0 /* watchos */,
 				C207A3B8E6499EDA00297845 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		2CA6B3471A6B76889D4727C0 /* watchos */ = {
-			isa = PBXGroup;
-			children = (
-				8A420E342287F7A5ADFCB101 /* Assets.xcassets */,
-				5E323181288C21C0CD8CD5FF /* ContentView.swift */,
-				A17DC9A2F158A1256F2C41F1 /* ToroidWatchApp.swift */,
-				4B1BA4FC8C590C11D4F53515 /* Models */,
-				60314C5CCD16DC19B98A6EE3 /* Views */,
-			);
-			name = watchos;
-			path = .;
 			sourceTree = "<group>";
 		};
 		4B1BA4FC8C590C11D4F53515 /* Models */ = {
@@ -137,7 +126,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				44435C190C4CA7D9E758FBFC /* Assets.xcassets in Resources */,
+				AAA56E764A99F0B58F62353F /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,11 +138,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				EB57D0F2CAEFC266D2C2BD0C /* Board.swift in Sources */,
-				344F56C48652A4C3A4393722 /* ContentView.swift in Sources */,
+				DC126409C73228077E19A64E /* ContentView.swift in Sources */,
 				C4BF10953681C74AD6C8B6CA /* ControlsView.swift in Sources */,
 				DAD895FE3288554211833698 /* GridView.swift in Sources */,
 				E39F2E4E8E6DB63007B95EEC /* Life.swift in Sources */,
-				AA5D7210A0F33C1A280F9918 /* ToroidWatchApp.swift in Sources */,
+				9C88D8825EF5A86CB7118B23 /* ToroidWatchApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
