@@ -55,3 +55,8 @@ bundle `com.heyitsmejosh.conway`, profiles "Toroid AppStore" / "Toroid Mac AppSt
 
 ## Ingested 2026-12-17
 - [ ] (Note "Toroid") New name. Asked again, same as the 2026-11-14 item.
+
+## 1.1.0: Toroid Pro
+- [ ] Built: six more rules and board colours. Submit in its turn (one submission a week)
+- [ ] Joshua wants a new name (asked twice). Settle it before submitting, or the plans and store text say Toroid Pro
+- [ ] The other rules on the web too (Apple apps only for now)

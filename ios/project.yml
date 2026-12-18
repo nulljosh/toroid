@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.0.1"
-    CURRENT_PROJECT_VERSION: "202609020728"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "202612182000"
 
 targets:
   Conway:
@@ -33,11 +33,31 @@ targets:
         # application-identifier while the embedded profile does — ITMS-90886.
         CODE_SIGN_ENTITLEMENTS: Conway.entitlements
 
+  # Buys Toroid Pro from a local test store. Run by .github/workflows/test.yml.
+  ToroidUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+        excludes: ["*.storekit"]
+      - path: UITests/Toroid.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Conway
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.conway.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Conway
+
 schemes:
   Conway:
     build:
       targets:
         Conway: all
+        ToroidUITests: [test]
+    test:
+      targets: [ToroidUITests]
     run:
       config: Debug
     archive:

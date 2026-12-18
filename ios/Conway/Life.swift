@@ -1,11 +1,63 @@
 import Foundation
 
+/// How many neighbours bring a cell to life, and how many keep it alive.
+enum Rule: String, CaseIterable, Identifiable {
+    case life, highLife, dayAndNight, seeds, maze, replicator, noDeath
+    var id: String { rawValue }
+
+    var name: String {
+        switch self {
+        case .life: return "Conway's Life"
+        case .highLife: return "HighLife"
+        case .dayAndNight: return "Day and Night"
+        case .seeds: return "Seeds"
+        case .maze: return "Maze"
+        case .replicator: return "Replicator"
+        case .noDeath: return "Life without Death"
+        }
+    }
+
+    var about: String {
+        switch self {
+        case .life: return "Born on 3, lives on 2 or 3"
+        case .highLife: return "Life, plus a birth on 6"
+        case .dayAndNight: return "Full and empty behave the same"
+        case .seeds: return "Born on 2, and nothing survives"
+        case .maze: return "Grows winding corridors"
+        case .replicator: return "Everything copies itself"
+        case .noDeath: return "Cells never die, so it grows like ink"
+        }
+    }
+
+    var born: Set<Int> {
+        switch self {
+        case .life, .maze, .noDeath: return [3]
+        case .highLife: return [3, 6]
+        case .dayAndNight: return [3, 6, 7, 8]
+        case .seeds: return [2]
+        case .replicator: return [1, 3, 5, 7]
+        }
+    }
+
+    var survive: Set<Int> {
+        switch self {
+        case .life, .highLife: return [2, 3]
+        case .dayAndNight: return [3, 4, 6, 7, 8]
+        case .seeds: return []
+        case .maze: return [1, 2, 3, 4, 5]
+        case .replicator: return [1, 3, 5, 7]
+        case .noDeath: return Set(0...8)
+        }
+    }
+}
+
 /// Conway's Game of Life on a toroidal grid. Pure value type — the views own one and redraw it.
 struct Life: Equatable {
     private(set) var cols: Int
     private(set) var rows: Int
     private(set) var cells: [UInt8]
     private(set) var generation = 0
+    var rule = Rule.life
 
     init(cols: Int, rows: Int) {
         self.cols = max(1, cols)
@@ -39,6 +91,7 @@ struct Life: Equatable {
 
     mutating func step() {
         var next = [UInt8](repeating: 0, count: cells.count)
+        let born = (0...8).map { rule.born.contains($0) ? UInt8(1) : 0 }, survive = (0...8).map { rule.survive.contains($0) ? UInt8(1) : 0 }
         for y in 0..<rows {
             for x in 0..<cols {
                 var n = 0
@@ -48,9 +101,7 @@ struct Life: Equatable {
                     }
                 }
                 let i = y * cols + x
-                // Conway's rule: a live cell survives on 2 or 3 neighbours, a dead cell
-                // is born on exactly 3. Any other count kills or leaves it dead.
-                next[i] = cells[i] == 1 ? (n == 2 || n == 3 ? 1 : 0) : (n == 3 ? 1 : 0)
+                next[i] = cells[i] == 1 ? survive[n] : born[n]
             }
         }
         cells = next
@@ -77,6 +128,7 @@ struct Life: Equatable {
             }
         }
         fresh.generation = generation
+        fresh.rule = rule
         self = fresh
     }
 }
