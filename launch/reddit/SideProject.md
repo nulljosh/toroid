@@ -11,7 +11,7 @@ So I built Toroid. The board wraps top to bottom and left to right, like the sur
 
 It's four rules, drawn with your finger or dropped in from six known patterns, including Gosper's glider gun, which fires a new glider every thirty generations forever. The engine is written twice, once in JavaScript for the web version and once in Swift for iOS and Mac, and both are held to the same four test cases so a drifting port fails a test instead of shipping quietly wrong.
 
-No accounts, no network, no analytics. Free to try on the web, $0.99 upfront on iOS if you want it on your phone.
+No accounts, no network, no analytics. Free on the web and on iOS if you want it on your phone.
 
 Web: https://toroid.jaybulb.com
 

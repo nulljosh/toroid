@@ -72,6 +72,12 @@ struct ContentView: View {
     @StateObject private var board = Board()
     /// Set on the first drag cell: the whole stroke paints that one value, so a drag never flickers.
     @State private var painting: Bool?
+    @State private var options = UserDefaults.standard.bool(forKey: "options")   // `-options YES`, for tests
+    @AppStorage("rule") private var pickedRule = Rule.life
+    @AppStorage("colour") private var pickedColour = CellColour.blue
+    @ObservedObject private var pro = ProStore.shared
+    private var rule: Rule { pro.isPro ? pickedRule : .life }
+    private var colour: CellColour { pro.isPro ? pickedColour : .blue }
 
     private let cell: CGFloat = 16
 
@@ -81,6 +87,8 @@ struct ContentView: View {
             Divider()
             grid
         }
+        .sheet(isPresented: $options) { OptionsView() }
+        .onChange(of: rule, initial: true) { _, new in board.life.rule = new }
         #if os(macOS)
         .frame(minWidth: 560, minHeight: 480)
         #endif
@@ -92,6 +100,7 @@ struct ContentView: View {
             HStack(spacing: 12) {
                 buttons
                 speedSlider
+                optionsButton
                 Spacer()
                 stat
             }
@@ -99,6 +108,7 @@ struct ContentView: View {
             HStack(spacing: 8) { buttons }
             HStack(spacing: 12) {
                 speedSlider
+                optionsButton
                 Spacer()
                 stat
             }
@@ -133,6 +143,12 @@ struct ContentView: View {
             .accessibilityLabel("Generations per second")
     }
 
+    private var optionsButton: some View {
+        Button { options = true } label: { Image(systemName: "slider.horizontal.3") }
+            .accessibilityLabel("Rules and colours")
+            .help("Rules and colours")
+    }
+
     private var stat: some View {
         Text("gen \(board.life.generation) · pop \(board.life.population)")
             .font(.caption.monospacedDigit())
@@ -144,7 +160,7 @@ struct ContentView: View {
     private var grid: some View {
         GeometryReader { geo in
             Canvas { ctx, size in
-                let life = board.life
+                let life = board.life, colour = colour
                 var lines = Path()
                 for x in 0...life.cols {
                     lines.move(to: CGPoint(x: CGFloat(x) * cell, y: 0))
@@ -160,7 +176,7 @@ struct ContentView: View {
                     for x in 0..<life.cols where life[x, y] {
                         ctx.fill(Path(CGRect(x: CGFloat(x) * cell + 1, y: CGFloat(y) * cell + 1,
                                              width: cell - 2, height: cell - 2)),
-                                 with: .color(.accentColor))
+                                 with: .color(colour.at(x, y, in: life)))
                     }
                 }
                 _ = size

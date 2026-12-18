@@ -13,4 +13,4 @@ Everything in launch/ is a draft. Nothing has been posted anywhere.
 - The other four gallery images (02-05) are copied as-is from screenshots/, at their native App Store sizes (iPhone 1242x2688, iPad 2064x2752, Mac 1440x900), not resized to a uniform PH aspect ratio. Fine as supporting gallery images, just don't use them as the PH first image.
 
 ## Pricing (confirmed from MONEY.md)
-$0.99 upfront on iOS, free on the web. Anyone who got it while it was free during testing keeps it free; only new customers pay.
+Free on iOS and the web. Anyone who got it while it was free during testing keeps it free; only new customers pay.

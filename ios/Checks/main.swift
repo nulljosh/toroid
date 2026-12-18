@@ -111,6 +111,28 @@ test("every named pattern fits its board and survives a step") {
     return true
 }
 
+// ---- other rules ----
+
+test("HighLife: a dead cell with six neighbours is born, and in Life it is not") {
+    var g = board(9, 9, ["OOO", "O.O", "O.."], 3, 3), h = g
+    h.rule = .highLife
+    g.step(); h.step()
+    return !g[4, 4] && h[4, 4]
+}
+test("Seeds: nothing survives a step") {
+    var g = board(10, 10, ["OO"], 4, 4); g.rule = .seeds; g.step()
+    return !g[4, 4] && !g[5, 4] && g.population == 4
+}
+test("Life without Death only ever grows") {
+    var g = board(20, 20, Pattern.rPentomino.rows, 8, 8); g.rule = .noDeath
+    let before = g; g.step()
+    return before.cells.indices.allSatisfy { before.cells[$0] == 0 || g.cells[$0] == 1 } && g.population > before.population
+}
+test("clearing and resizing keep the rule") {
+    var g = board(8, 8); g.rule = .maze; g.clear(); g.resized(cols: 12, rows: 12)
+    return g.rule == .maze
+}
+
 // ---- the torus ----
 
 test("neighbours wrap around the edges") {

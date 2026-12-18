@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.0.1"
-    CURRENT_PROJECT_VERSION: "202609021900"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "202612182000"
 
 targets:
   Conway:
@@ -19,6 +19,8 @@ targets:
       # Shared with iOS — Life and ContentView are platform-agnostic. Do not fork them.
       - path: ../ios/Conway/Life.swift
       - path: ../ios/Conway/ContentView.swift
+      - path: ../ios/Conway/AppPro.swift
+      - path: ../ios/Conway/ToroidPro.swift
       - path: Conway/ConwayApp.swift
       - path: ../Toroid.icon
       - path: Assets.xcassets

@@ -9,4 +9,4 @@ toroid.jaybulb.com
 Four rules, no score, no goal, no opponent. Draw a pattern with your finger or drop in a glider, a pulsar, or Gosper's glider gun, which fires a new glider every thirty generations forever.
 
 **3/**
-No accounts, no network, no ads. Free on the web, $0.99 upfront on iOS: apps.apple.com/app/id6806324937
+No accounts, no network, no ads. Free on the web and iOS: apps.apple.com/app/id6806324937
