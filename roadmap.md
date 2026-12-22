@@ -38,6 +38,7 @@ bundle `com.heyitsmejosh.conway`, profiles "Toroid AppStore" / "Toroid Mac AppSt
   port of the toroidal engine (`Models/Life.swift`) to a 12x12 grid, SwiftUI Canvas, tap to
   toggle cells, play/pause/step/randomize/clear. Bundle `com.heyitsmejosh.conway.watchos`. No
   network, no token pairing — needs a machine with full Xcode for the first real build/run.
+- App Store Connect (read 2026-12-22): Toroid 1.0.1 is live on iPhone and Mac.
 
 ## Open
 
