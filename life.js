@@ -1,4 +1,16 @@
 // Conway's Game of Life. Toroidal grid, flat Uint8Array, double-buffered.
+
+// Neighbour counts that bring a cell to life and keep it alive. Same as ios/Conway/Life.swift.
+const RULES = {
+  life:        { name: "Conway's Life",      born: [3],          survive: [2, 3] },
+  highLife:    { name: 'HighLife',           born: [3, 6],       survive: [2, 3] },
+  dayAndNight: { name: 'Day and Night',      born: [3, 6, 7, 8], survive: [3, 4, 6, 7, 8] },
+  seeds:       { name: 'Seeds',              born: [2],          survive: [] },
+  maze:        { name: 'Maze',               born: [3],          survive: [1, 2, 3, 4, 5] },
+  replicator:  { name: 'Replicator',         born: [1, 3, 5, 7], survive: [1, 3, 5, 7] },
+  noDeath:     { name: 'Life without Death', born: [3],          survive: [0, 1, 2, 3, 4, 5, 6, 7, 8] },
+};
+
 class Life {
   constructor(cols, rows) {
     // A board with no cells has no rules to run, and a fractional or NaN size
@@ -12,6 +24,7 @@ class Life {
     this.cells = new Uint8Array(cols * rows);
     this.next = new Uint8Array(cols * rows);
     this.generation = 0;
+    this.rule = 'life';
   }
   idx(x, y) {
     const { cols, rows } = this;
@@ -36,6 +49,11 @@ class Life {
   }
   step() {
     const { cols, rows, cells, next } = this;
+    const born = [], survive = [];
+    for (let n = 0; n <= 8; n++) {
+      born.push(RULES[this.rule].born.includes(n) ? 1 : 0);
+      survive.push(RULES[this.rule].survive.includes(n) ? 1 : 0);
+    }
     // Row/column wrap is resolved once per row and once per column instead of
     // through idx()'s two modulos on each of the 8 neighbour reads.
     for (let y = 0; y < rows; y++) {
@@ -49,9 +67,7 @@ class Life {
                 + cells[mid + l] + cells[mid + r]
                 + cells[dn + l] + cells[dn + x] + cells[dn + r];
         const i = mid + x;
-        // Conway's rule: a live cell survives on 2 or 3 neighbours, a dead cell is
-        // born on exactly 3. Any other count kills or leaves it dead.
-        next[i] = cells[i] ? (n === 2 || n === 3 ? 1 : 0) : (n === 3 ? 1 : 0);
+        next[i] = cells[i] ? survive[n] : born[n];
       }
     }
     [this.cells, this.next] = [this.next, this.cells];
@@ -74,6 +90,7 @@ class Life {
       for (let x = 0; x < Math.min(this.cols, fresh.cols); x++)
         fresh.set(x, y, this.get(x, y));
     fresh.generation = this.generation;
+    fresh.rule = this.rule;
     return fresh;
   }
 }
@@ -100,4 +117,4 @@ const PATTERNS = {
   'R-pentomino': ['.OO', 'OO.', '.O.'],
 };
 
-if (typeof module !== 'undefined') module.exports = { Life, PATTERNS };
+if (typeof module !== 'undefined') module.exports = { Life, PATTERNS, RULES };

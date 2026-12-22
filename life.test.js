@@ -201,6 +201,33 @@ test('resize to the same size is a no-op', () => {
   assert.strictEqual(g.resized(6, 6), g);
 });
 
+// ---- other rules ----
+
+test('HighLife also births on six neighbours', () => {
+  const g = board(8, 8, ['OOO', '...', 'OOO'], 3, 3);
+  g.rule = 'highLife'; g.step();
+  assert.ok(g.get(4, 4), 'the empty centre had six neighbours');
+});
+
+test('under Seeds nothing survives and two neighbours give birth', () => {
+  const g = board(10, 10, ['OO'], 4, 4);
+  g.rule = 'seeds'; g.step();
+  assert.ok(!g.get(4, 4) && !g.get(5, 4));
+  assert.strictEqual(g.population(), 4);
+});
+
+test('under Life without Death a lone cell stays', () => {
+  const g = board(8, 8); g.set(4, 4, 1);
+  g.rule = 'noDeath'; g.step();
+  assert.ok(g.get(4, 4));
+});
+
+test('clearing and resizing keep the rule', () => {
+  const g = board(8, 8);
+  g.rule = 'maze'; g.clear();
+  assert.strictEqual(g.resized(12, 12).rule, 'maze');
+});
+
 // ---- guards ----
 
 test('a 1x1 board is legal and its lone cell dies', () => {
