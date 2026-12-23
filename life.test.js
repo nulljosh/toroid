@@ -128,6 +128,14 @@ test('every named pattern fits its board and survives a step', () => {
   }
 });
 
+test('a block and a blinker side by side keep their population after 10 generations', () => {
+  // Same start as the Swift check in ios/Checks/main.swift, which asserts the same count.
+  const g = board(12, 12, ['OO', 'OO'], 1, 1);
+  g.stamp(PATTERNS.Blinker, 6, 6);
+  for (let i = 0; i < 10; i++) g.step();
+  assert.strictEqual(g.population(), 7, '4 (block) + 3 (blinker)');
+});
+
 // ---- the torus ----
 
 test('neighbours wrap around the edges', () => {
