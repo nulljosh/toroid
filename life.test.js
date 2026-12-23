@@ -209,6 +209,14 @@ test('resize to the same size is a no-op', () => {
   assert.strictEqual(g.resized(6, 6), g);
 });
 
+test('growing a board keeps every cell and leaves the new space dead', () => {
+  const g = board(4, 4); g.set(3, 3, 1); g.generation = 5;
+  const big = g.resized(6, 6);
+  assert.ok(big.get(3, 3), 'a cell inside the old bounds survives');
+  assert.strictEqual(big.population(), 1, 'the new rows and columns start dead');
+  assert.strictEqual(big.generation, 5, 'the generation count carries over');
+});
+
 // ---- guards ----
 
 test('a 1x1 board is legal and its lone cell dies', () => {
