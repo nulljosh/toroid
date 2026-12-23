@@ -197,7 +197,7 @@ test('an empty board stays empty forever', () => {
 
 test('resize keeps what still fits and drops the rest', () => {
   const g = board(10, 10);
-  g.set(1, 1, 1); g.set(9, 9, 1); g.step = g.step;
+  g.set(1, 1, 1); g.set(9, 9, 1);
   const small = g.resized(5, 5);
   assert.ok(small.get(1, 1), 'a cell inside the new bounds survives');
   assert.strictEqual(small.population(), 1, 'the cell outside them is gone');
