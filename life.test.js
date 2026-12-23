@@ -128,6 +128,14 @@ test('every named pattern fits its board and survives a step', () => {
   }
 });
 
+test('a block and a blinker side by side keep their population after 10 generations', () => {
+  // Same start as the Swift check in ios/Checks/main.swift, which asserts the same count.
+  const g = board(12, 12, ['OO', 'OO'], 1, 1);
+  g.stamp(PATTERNS.Blinker, 6, 6);
+  for (let i = 0; i < 10; i++) g.step();
+  assert.strictEqual(g.population(), 7, '4 (block) + 3 (blinker)');
+});
+
 // ---- the torus ----
 
 test('neighbours wrap around the edges', () => {
@@ -189,7 +197,7 @@ test('an empty board stays empty forever', () => {
 
 test('resize keeps what still fits and drops the rest', () => {
   const g = board(10, 10);
-  g.set(1, 1, 1); g.set(9, 9, 1); g.step = g.step;
+  g.set(1, 1, 1); g.set(9, 9, 1);
   const small = g.resized(5, 5);
   assert.ok(small.get(1, 1), 'a cell inside the new bounds survives');
   assert.strictEqual(small.population(), 1, 'the cell outside them is gone');
@@ -226,6 +234,14 @@ test('clearing and resizing keep the rule', () => {
   const g = board(8, 8);
   g.rule = 'maze'; g.clear();
   assert.strictEqual(g.resized(12, 12).rule, 'maze');
+});
+
+test('growing a board keeps every cell and leaves the new space dead', () => {
+  const g = board(4, 4); g.set(3, 3, 1); g.generation = 5;
+  const big = g.resized(6, 6);
+  assert.ok(big.get(3, 3), 'a cell inside the old bounds survives');
+  assert.strictEqual(big.population(), 1, 'the new rows and columns start dead');
+  assert.strictEqual(big.generation, 5, 'the generation count carries over');
 });
 
 // ---- guards ----

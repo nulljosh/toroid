@@ -25,14 +25,16 @@ No accounts. No network. No storage. Just the rules, and a grid that wraps.
 ```sh
 node life.test.js                                    # web engine check
 swiftc ios/Conway/Life.swift ios/Checks/main.swift -o /tmp/c && /tmp/c   # swift engine check
+swiftc watchos/Models/Life.swift watchos/Checks/main.swift -o /tmp/w && /tmp/w   # watch engine check
 (cd ios && xcodegen generate && xcodebuild -scheme Conway -destination 'generic/platform=iOS Simulator' build)
 (cd macos && xcodegen generate && xcodebuild -scheme Conway build)
 (cd watchos && xcodegen generate && xcodebuild -scheme ToroidWatch -destination 'generic/platform=watchOS' build)
 ```
 
-The grid is a torus. Patterns wrap at the edges. The engine exists twice, once in JS and once
-in Swift, because a browser and SwiftUI share no runtime. Both are held to the same four
-cases in `life.test.js` and `Checks/main.swift`. If one drifts, one fails.
+The grid is a torus. Patterns wrap at the edges. The engine exists more than once, because a
+browser, SwiftUI and Compose share no runtime. The web engine is checked by `life.test.js`. The
+iOS and macOS engine is checked by `ios/Checks/main.swift`, which runs the same cases plus its own. The watch engine is checked by `watchos/Checks/main.swift`, and the Kotlin engine in
+`kmp/` has no checks yet. If the web and iOS engines drift, one of their checks fails.
 
 ## Screenshots
 
