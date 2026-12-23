@@ -25,6 +25,7 @@ No accounts. No network. No storage. Just the rules, and a grid that wraps.
 ```sh
 node life.test.js                                    # web engine check
 swiftc ios/Conway/Life.swift ios/Checks/main.swift -o /tmp/c && /tmp/c   # swift engine check
+swiftc watchos/Models/Life.swift watchos/Checks/main.swift -o /tmp/w && /tmp/w   # watch engine check
 (cd ios && xcodegen generate && xcodebuild -scheme Conway -destination 'generic/platform=iOS Simulator' build)
 (cd macos && xcodegen generate && xcodebuild -scheme Conway build)
 (cd watchos && xcodegen generate && xcodebuild -scheme ToroidWatch -destination 'generic/platform=watchOS' build)
