@@ -64,4 +64,5 @@ bundle `com.heyitsmejosh.conway`, profiles "Toroid AppStore" / "Toroid Mac AppSt
 
 ## Ingested 2026-12-19
 - [ ] (Note "Toroid") Needs a better name. Third ask, same as the 2026-11-14 and 2026-12-17 items.
-- [ ] (Note "Toroid") Better integration, simulations and tests.
+- [x] (Note "Toroid") Better integration, simulations and tests. Taken to mean: every engine has checks,
+  `life.test.js` fails if the engines' patterns or rules differ, and long runs are checked against known answers.
