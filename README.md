@@ -34,7 +34,7 @@ swiftc watchos/Models/Life.swift watchos/Checks/main.swift -o /tmp/w && /tmp/w  
 The grid is a torus. Patterns wrap at the edges. The engine exists more than once, because a
 browser, SwiftUI and Compose share no runtime. The web engine is checked by `life.test.js`. The
 iOS and macOS engine is checked by `ios/Checks/main.swift`, which runs the same cases plus its own. The watch engine is checked by `watchos/Checks/main.swift`, and the Kotlin engine in
-`kmp/` has no checks yet. If the web and iOS engines drift, one of their checks fails.
+`kmp/` is checked by `kmp/shared/src/commonTest`, run with `./gradlew :shared:jvmTest` in `kmp/`. If the web and iOS engines drift, one of their checks fails.
 
 ## Screenshots
 
