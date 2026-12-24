@@ -1,6 +1,8 @@
 // node life.test.js — the whole rule set, the edge cases, and the guards.
 const assert = require('assert');
-const { Life, PATTERNS } = require('./life.js');
+const fs = require('fs');
+const path = require('path');
+const { Life, PATTERNS, RULES } = require('./life.js');
 
 let passed = 0;
 function test(name, fn) {
@@ -279,4 +281,72 @@ test('stamp ignores dots and spaces and accepts any other character', () => {
   assert.strictEqual(g.population(), 3);
 });
 
-console.log(`ok — ${passed} checks passed`);
+// ---- long simulations with a known answer ----
+
+test('gosper gun fires one glider every 30 generations', () => {
+  const g = board(80, 60, PATTERNS['Gosper gun'], 2, 2);
+  const gun = board(80, 60, PATTERNS['Gosper gun'], 2, 2);
+  for (let shots = 1; shots <= 4; shots++) {
+    for (let i = 0; i < 30; i++) g.step();
+    assert.strictEqual(g.population(), 36 + 5 * shots, `36 (gun) + 5 for each of ${shots} gliders`);
+    assert.ok(gun.cells.every((c, i) => !c || g.cells[i]), 'the gun is back where it started');
+  }
+});
+
+test('Replicator turns one glider into eight after 8 generations', () => {
+  const g = board(32, 32, PATTERNS.Glider, 12, 12);
+  g.rule = 'replicator';
+  for (let i = 0; i < 8; i++) g.step();
+  const copies = board(32, 32);
+  for (const dy of [-8, 0, 8])
+    for (const dx of [-8, 0, 8])
+      if (dx || dy) copies.stamp(PATTERNS.Glider, 12 + dx, 12 + dy);
+  assert.deepStrictEqual(Array.from(g.cells), Array.from(copies.cells));
+});
+
+// ---- the other engines carry the same rules and patterns ----
+
+const source = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
+const strings = text => [...text.matchAll(/"([^"]*)"/g)].map(m => m[1]);
+
+// { Glider: ['.O.', ...] } from the Pattern enum in a Swift file
+function swiftPatterns(file) {
+  const text = source(file).split('enum Pattern')[1];
+  const names = Object.fromEntries([...text.matchAll(/case (\w+) = "([^"]+)"/g)].map(m => [m[1], m[2]]));
+  return Object.fromEntries([...text.matchAll(/case \.(\w+):\s*return \[([^\]]*)\]/g)]
+    .map(m => [names[m[1]], strings(m[2])]));
+}
+
+test('the iPhone and Mac app has the same patterns', () => {
+  assert.deepStrictEqual(swiftPatterns('ios/Conway/Life.swift'), PATTERNS);
+});
+
+test('every watch pattern matches the web one', () => {
+  const watch = swiftPatterns('watchos/Models/Life.swift');
+  assert.ok(Object.keys(watch).length > 0, 'no patterns found in the watch engine');
+  for (const [name, rows] of Object.entries(watch)) assert.deepStrictEqual(rows, PATTERNS[name], name);
+});
+
+test('the Kotlin engine has the same patterns', () => {
+  const text = source('kmp/shared/src/commonMain/kotlin/com/nulljosh/conway/Life.kt');
+  const kotlin = Object.fromEntries([...text.matchAll(/"([^"]+)" to listOf\(([^)]*)\)/g)]
+    .map(m => [m[1], strings(m[2])]));
+  assert.deepStrictEqual(kotlin, PATTERNS);
+});
+
+test('the iPhone and Mac app has the same rules', () => {
+  const text = source('ios/Conway/Life.swift').split('struct Life')[0];
+  const swift = {};
+  for (const [field, type] of [['name', 'String'], ['born', 'Set<Int>'], ['survive', 'Set<Int>']]) {
+    const body = text.split(`var ${field}: ${type} {`)[1].split(/\n    }/)[0];
+    for (const [, keys, value] of body.matchAll(/case ([^:]+): return (.+)/g))
+      for (const key of keys.split(', ')) {
+        const rule = swift[key.slice(1)] ||= {};
+        if (field === 'name') rule.name = strings(value)[0];
+        else rule[field] = value === 'Set(0...8)' ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : JSON.parse(value);
+      }
+  }
+  assert.deepStrictEqual(swift, RULES);
+});
+
+console.log(`ok —${passed} checks passed`);

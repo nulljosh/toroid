@@ -260,4 +260,17 @@ class LifeTest {
     fun cellsArrayMatchesTheBoardSize() {
         assertEquals(21, Life(7, 3).cells.size)
     }
+
+    // Long simulations with a known answer
+
+    @Test
+    fun gosperGunFiresOneGliderEveryThirtyGenerations() {
+        val g = board(80, 60, PATTERNS.getValue("Gosper gun"), 2, 2)
+        val gun = g.cells.copyOf()
+        for (shots in 1..4) {
+            for (i in 0 until 30) g.step()
+            assertEquals(36 + 5 * shots, g.population(), "36 (gun) + 5 for each of $shots gliders")
+            assertTrue(gun.indices.all { gun[it].toInt() == 0 || g.cells[it].toInt() == 1 }, "the gun is back where it started")
+        }
+    }
 }

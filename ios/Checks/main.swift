@@ -223,4 +223,29 @@ test("the Swift engine agrees with the JS engine on a fixed seed") {
     return g.population == 7   // 4 (block) + 3 (blinker)
 }
 
-print("ok — \(passed) checks passed")
+// ---- long simulations with a known answer ----
+
+test("gosper gun fires one glider every 30 generations") {
+    var g = board(80, 60, Pattern.gosperGun.rows, 2, 2)
+    let gun = g
+    for shots in 1...4 {
+        for _ in 0..<30 { g.step() }
+        // 36 (gun) + 5 for each glider, and the gun is back where it started
+        guard g.population == 36 + 5 * shots,
+              gun.cells.indices.allSatisfy({ gun.cells[$0] == 0 || g.cells[$0] == 1 }) else { return false }
+    }
+    return true
+}
+test("Replicator turns one glider into eight after 8 generations") {
+    var g = board(32, 32, Pattern.glider.rows, 12, 12); g.rule = .replicator
+    for _ in 0..<8 { g.step() }
+    var copies = board(32, 32)
+    for dy in [-8, 0, 8] {
+        for dx in [-8, 0, 8] where dx != 0 || dy != 0 {
+            copies.stamp(Pattern.glider.rows, x: 12 + dx, y: 12 + dy)
+        }
+    }
+    return g.cells == copies.cells
+}
+
+print("ok —\(passed) checks passed")
