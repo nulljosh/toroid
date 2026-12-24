@@ -19,8 +19,9 @@
 <style>
 @import url("https://jaybulb.com/tokens.css");
 @import url("devices.css");
-/* white paper, not the shared cream (Joshua 2026-11-01); dark mode keeps the shared tokens */
+/* white paper, not the shared cream (Joshua 2026-11-01); dark mode is cool grey too, the same #111 as play.html */
 @media (prefers-color-scheme: light) { :root { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; } }
+@media (prefers-color-scheme: dark) { :root { --color-bg: #111; --color-bg2: #1c1c1e; --color-hairline: #2c2c2e; --text2: #a1a1a6; } }
 :root{--accent:#1d5bd6;--link:#1646a8;}
 @media (prefers-color-scheme: dark){:root{--accent:#5b8cff;--link:#5b8cff;}}
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -61,8 +62,8 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.1; letter-spacing: -0
 /* white on the light dark-mode blue is too faint; solid buttons take the deeper blue in dark. Footer links underline so color is not the only cue. */
 @media (prefers-color-scheme: dark) { .btn:not(.ghost) { background: #1d5bd6; border-color: #1d5bd6; } }
 footer a { text-decoration: underline; }
-/* the shared --text2 is 4.3:1 on the paper; a touch darker here so small text reads */
-@media (prefers-color-scheme: light) { :root { --text2: #6b665e; } }
+/* the shared --text2 is too faint on the paper; a darker cool grey here so small text reads */
+@media (prefers-color-scheme: light) { :root { --text2: #5c5f6a; } }
 .cta { display: inline-flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
 .btn {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
@@ -78,10 +79,6 @@ p + p, .rules + p { margin-top: 1rem; }
 .rules { list-style: none; margin-top: 1rem; }
 .rules li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); color: var(--text2); }
 .rules li b { color: var(--text); }
-.grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1.5rem; }
-.card { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 1.25rem; }
-.card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
-.card p { color: var(--text2); font-size: 0.95rem; }
 footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--text2); font-size: 0.9rem; }
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start}
 .shots figure{margin:0}
@@ -124,6 +121,7 @@ html.js .reveal.in-view{opacity:1;transform:translateY(0);transition:opacity .6s
     <p class="tagline">Four rules do the rest.</p>
     <div class="cta">
       <a class="btn" href="play.html">Play in the browser</a>
+      <a class="btn ghost" href="https://apps.apple.com/app/id6806324937">Get it on the App Store</a>
       <a class="btn ghost" href="#rules">How it works</a>
     </div>
 
@@ -140,24 +138,15 @@ html.js .reveal.in-view{opacity:1;transform:translateY(0);transition:opacity .6s
       <li><b>Overcrowding.</b> A live cell with more than three live neighbours dies.</li>
       <li><b>Reproduction.</b> A dead cell with exactly three live neighbours comes alive.</li>
     </ul>
-    <p>The board wraps at the edges, so a glider that walks off the right side comes back on the left.</p>
-  </section>
-
-  <section class="container reveal">
-    <h2>Everywhere you are</h2>
-    <div class="grid">
-      <div class="card"><h3>Web</h3><p>Nothing to install. Tap cells to draw, drop in a Gosper gun, scrub the speed.</p></div>
-      <div class="card"><h3>iPhone &amp; iPad</h3><p>Drag a finger to paint cells, pinch-free full-screen board, native SwiftUI.</p></div>
-      <div class="card"><h3>Mac</h3><p>The same board in a resizable window, with a keyboard space bar for play and pause.</p></div>
-    </div>
+    <p>The board wraps at the edges, so a shape that walks off the right side comes back on the left.</p>
   </section>
 
   <section class="container reveal">
     <h2>What it looks like</h2>
     <div class="shots">
-      <figure><div class="device device-mac has-chrome"><div class="device-screen"><img src="screenshots/mac-gun.png" alt="Toroid on Mac, a Gosper gun firing gliders" loading="lazy"></div></div><figcaption>Mac. A Gosper gun, 300 generations in.</figcaption></figure>
-      <figure><div class="device device-mac has-chrome"><div class="device-screen"><img src="screenshots/mac-chaos.png" alt="Toroid on Mac, an R-pentomino after 400 generations" loading="lazy"></div></div><figcaption>Mac. An R-pentomino, 400 generations in.</figcaption></figure>
-      <figure><div class="device device-ipad"><div class="device-screen"><img src="screenshots/ipad13-pulsar.png" alt="Toroid on iPad, a pulsar" loading="lazy"></div></div><figcaption>iPad. A pulsar.</figcaption></figure>
+      <figure><div class="device device-mac has-chrome"><div class="device-screen"><img src="screenshots/mac-gun.png" alt="Toroid on Mac, a Gosper gun firing gliders" loading="lazy"></div></div><figcaption>Mac. A Gosper gun, a pattern that fires smaller ones, after 300 steps.</figcaption></figure>
+      <figure><div class="device device-mac has-chrome"><div class="device-screen"><img src="screenshots/mac-chaos.png" alt="Toroid on Mac, an R-pentomino after 400 generations" loading="lazy"></div></div><figcaption>Mac. It began as five cells, 400 steps ago.</figcaption></figure>
+      <figure><div class="device device-ipad"><div class="device-screen"><img src="screenshots/ipad13-pulsar.png" alt="Toroid on iPad, a pulsar" loading="lazy"></div></div><figcaption>iPad. A pulsar, which repeats every three steps.</figcaption></figure>
       <figure><div class="device device-iphone"><div class="device-screen"><img src="screenshots/iphone65-gun.png" alt="Toroid on iPhone, a Gosper gun" loading="lazy"></div></div><figcaption>iPhone. A Gosper gun.</figcaption></figure>
     </div>
   </section>
@@ -184,16 +173,16 @@ html.js .reveal.in-view{opacity:1;transform:translateY(0);transition:opacity .6s
 <section id="install-anywhere">
   <div class="xp-wrap">
     <h2>Install it anywhere.</h2>
-    <p class="xp-lead">Toroid runs on every platform. On Windows, Linux and Android it installs straight from the browser &mdash; no store, no download, no runtime. It gets a real window, its own icon, and keeps working offline.</p>
+    <p class="xp-lead">On iPhone, iPad and Mac, get Toroid from the App Store. On Windows, Linux and Android, install it straight from the browser. It gets its own window and icon, and keeps working offline.</p>
     <div class="xp-grid">
     <div class="xp-card">
       <h3>iPhone &amp; iPad</h3>
-      <p>A native app, not a wrapped web page.</p>
+      <p>Drag a finger to paint cells on a full screen board.</p>
       <a href="https://apps.apple.com/app/id6806324937">App Store &rarr;</a>
     </div>
     <div class="xp-card">
       <h3>Mac</h3>
-      <p>Native, universal binary. Runs on Apple silicon and Intel.</p>
+      <p>The same board in a window you can resize. Press the space bar to play or pause.</p>
       <a href="https://apps.apple.com/app/id6806324937">App Store &rarr;</a>
     </div>
     <div class="xp-card">
@@ -203,17 +192,17 @@ html.js .reveal.in-view{opacity:1;transform:translateY(0);transition:opacity .6s
     </div>
     <div class="xp-card">
       <h3>Android</h3>
-      <p>Open the web app in Chrome, then <strong>Add to Home screen</strong>. Full screen, no browser chrome, works offline.</p>
+      <p>Open the web app in Chrome, then <strong>Add to Home screen</strong>. It fills the screen and works offline.</p>
       <a href="https://toroid.jaybulb.com/play.html">Open &amp; install &rarr;</a>
     </div>
     <div class="xp-card">
       <h3>Linux</h3>
-      <p>Same as Windows &mdash; install the web app from Chrome or Chromium and it runs in its own window.</p>
+      <p>Same as Windows. Install the web app from Chrome or Chromium and it runs in its own window.</p>
       <a href="https://toroid.jaybulb.com/play.html">Open &amp; install &rarr;</a>
     </div>
     <div class="xp-card">
       <h3>Web</h3>
-      <p>Nothing to install. The same app, in any modern browser.</p>
+      <p>Nothing to install. Tap cells to draw, add a ready-made pattern and set the speed.</p>
       <a href="https://toroid.jaybulb.com/play.html">Open the web app &rarr;</a>
     </div>
     </div>

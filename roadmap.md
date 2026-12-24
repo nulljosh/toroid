@@ -51,7 +51,8 @@ bundle `com.heyitsmejosh.conway`, profiles "Toroid AppStore" / "Toroid Mac AppSt
 ## Ingested 2026-11-01
 
 ## Ingested 2026-11-14
-- [ ] (Note "Toroid") Needs a better name. Landing page and icon need a refresh.
+- [ ] (Note "Toroid") Needs a better name, and the icon needs a refresh. Both are Joshua's to choose.
+- [x] Landing page refresh: cool greys in light and dark, plainer words, App Store button
 
 ## Ingested 2026-12-17
 - [ ] (Note "Toroid") New name. Asked again, same as the 2026-11-14 item.
